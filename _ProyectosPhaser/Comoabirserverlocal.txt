@@ -1,0 +1,13 @@
+node -v
+npm install -g http-server
+npx http-server
+
+
+Prettier
+Phaser JS
+Material Icon Theme
+Markdown Preview Enhanced
+Javascript
+Eslint
+Error Lens
+live Server

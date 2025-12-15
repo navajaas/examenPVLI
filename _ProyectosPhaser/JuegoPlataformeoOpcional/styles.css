@@ -1,0 +1,29 @@
+
+  #juego{
+    margin : 50px;
+  }
+
+  #seccion-juego{
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    background-color: rgb(22, 22, 22);
+    margin : 50px 20% 50px;
+    border-radius: 10px;
+  }
+
+  body{
+    height: 100%;
+    width: 100%;
+
+    overflow-x: hidden;
+
+    color: white;
+    
+    background-color: rgb(42, 42, 42);
+  }
+
+  @font-face {
+    font-family: "josefin-sans";
+    src: url("https://lparres2000.github.io/JuegoPVLI/srcPaginaWeb/fonts/JosefinSans-Regular.ttf");
+  }

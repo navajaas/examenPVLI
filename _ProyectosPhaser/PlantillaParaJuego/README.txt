@@ -1,0 +1,1 @@
+Plantilla de scripts diseñados para funcionar como base de cualquier juego (examen) de Phaser.

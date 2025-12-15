@@ -1,0 +1,98 @@
+{
+    "Map/SizeTest": {
+        "height": 4300,
+        "width": 2
+    },
+    "activeFile": "C:/Users/lparr/Desktop/ExamenJetPac/src/tiled/ground_ts.tsx",
+    "expandedProjectPaths": [
+        "."
+    ],
+    "fileStates": {
+        "": {
+            "scaleInDock": 0.0625
+        },
+        "C:/Users/lparr/Desktop/ExamenJetPac/src/tiled/ground_ts.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "C:/Users/lparr/Desktop/ExamenJetPac/src/tiled/sample.tmx": {
+            "scale": 1.91484375,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 128.2088943288454,
+                "y": 116.19747042023667
+            }
+        },
+        "C:/Users/lparr/Desktop/JuegoPVLI/srcJuego/tiled/Dungeon_Tileset.tsx": {
+            "scaleInDock": 1
+        },
+        "C:/Users/lparr/Desktop/JuegoPVLI/srcJuego/tiled/prueba.tmx": {
+            "scale": 0.9262499999999999,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 480.97165991902847,
+                "y": 320.10796221322545
+            }
+        },
+        "C:/Users/lparr/Desktop/JuegoPVLI/srcJuego/tiled/sin nombre.tmx": {
+            "scale": 0.5,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 1599,
+                "y": 1599
+            }
+        },
+        "MossyTileSet.tsx": {
+            "scaleInDock": 0.08,
+            "scaleInEditor": 0.25
+        },
+        "TileSet.json": {
+            "scale": 0.057890624999999994,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 7470.985155195683,
+                "y": 5916.329284750339
+            }
+        },
+        "TileSet2.json": {
+            "scale": 0.0625,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 7672,
+                "y": 2552
+            }
+        },
+        "TileSet2.json#MossyTileSet": {
+            "scaleInDock": 1
+        }
+    },
+    "last.exportedFilePath": "C:/Users/lparr/Desktop/JuegoPlataformeoPVLI/src/tiled",
+    "last.imagePath": "C:/Users/lparr/Desktop/ExamenJetPac/src/tiled",
+    "map.height": 10,
+    "map.lastUsedExportFilter": "Todos los archivos (*)",
+    "map.lastUsedFormat": "json",
+    "map.renderOrder": null,
+    "map.tileHeight": 512,
+    "map.tileWidth": 512,
+    "openFiles": [
+        "TileSet2.json",
+        "MossyTileSet.tsx",
+        "C:/Users/lparr/Desktop/JuegoPVLI/srcJuego/tiled/sin nombre.tmx",
+        "C:/Users/lparr/Desktop/ExamenJetPac/src/tiled/sample.tmx",
+        "C:/Users/lparr/Desktop/ExamenJetPac/src/tiled/ground_ts.tsx"
+    ],
+    "project": "TiledProyect.tiled-project",
+    "recentFiles": [
+        "TileSet2.json",
+        "MossyTileSet.tsx",
+        "C:/Users/lparr/Desktop/JuegoPVLI/srcJuego/tiled/sin nombre.tmx",
+        "C:/Users/lparr/Desktop/ExamenJetPac/src/tiled/sample.tmx",
+        "C:/Users/lparr/Desktop/ExamenJetPac/src/tiled/ground_ts.tsx",
+        "TileSet.json"
+    ],
+    "tileset.lastUsedFormat": "tsx",
+    "tileset.tileSize": {
+        "height": 512,
+        "width": 512
+    }
+}

@@ -1,0 +1,617 @@
+class Enemigo {
+    constructor(nombre) { // `constructor` es una palabra reservada para el constructor
+      this._nombre = nombre;
+    }  
+  
+    mostrarNombre() {
+      console.log (`Mi nombre es ${this._nombre}`);
+    }
+  }
+  class Personaje {
+    constructor() {
+      this._fuerza = 0;
+    }
+  
+    get fuerza() {
+      return this._fuerza;
+    }
+  
+    set fuerza(f) {
+      this._fuerza = f;
+    }
+  }
+  ////////////////////////////////////////////////////////////////////////////////
+
+  //cargar objetos
+  // this es un objeto Scene
+function preload() {
+    // Para cargar desde el sitio de Phaser
+    this.load.setBaseURL("https://examples.phaser.io/");
+    this.load.image('player', 'assets/sprites/phaser-dude.png');
+    this.load.image('platform', 'assets/sprites/platform.png');
+}
+player = this.add.sprite(100, 200, 'player');
+
+/////////////////////////////////////////////////////////////////////////////////////Hacer animaciones
+function preload() {
+    // Recordad: solo para cargar desde el sitio de Phaser
+    this.load.setBaseURL("https://examples.phaser.io/");
+    this.load.spritesheet('mummy_spritesheet', 
+                          'assets/sprites/metalslug_mummy37x45.png',
+                          { frameWidth: 37, frameHeight: 45, endFrame: 17 });
+}
+
+function create() {
+    let mummy = this.add.sprite(300, 200, 'mummy_spritesheet');
+
+    this.anims.create({
+      key: 'walking',
+      frames: this.anims.generateFrameNumbers('mummy_spritesheet', { start: 0, end: 16 }),
+      frameRate: 10,
+      repeat: -1
+    });
+
+    mummy.play('walking');
+}
+
+
+////////////////////////////////////////////////////////////// Entidades
+
+//////////////GameObject
+
+/////Camara
+
+// en el método create, donde this es una Scene
+let card = this.add.sprite(200, 200, 'card');
+this.cameras.main.startFollow(card);
+
+
+//cambiar viewport
+this.cameras.main.setViewport(200, 150, 400, 300);
+
+
+////////Escenas
+
+//cambios de escena
+this.scene.start('siguiente_escena') //cambiamos de escena.
+.sleep pausa y no renderiza.
+.restart reinicia una escena.
+
+//pasar objetos entre escenas
+this.scene.start('siguiente_escena', { monedas: 9 }) 
+class SiguienteEscena extends Phaser.Scene {
+  init(datos) {
+    this.monedas = datos.monedas
+  }
+
+  create() {
+    this.player = new Player(this, this.monedas)
+  }
+}
+
+/////////Animaciones
+class FallingMartian extends Phaser.GameObjects.Sprite {
+  constructor(scene) {
+    let x = Math.random() * 400;
+    let y = Math.random() * 400;
+    super(scene, x, y, 'phaser');
+  }
+}
+
+// en las entidades no es update, sino preUpdate()
+preUpdate () {
+  this.y += 2;
+}
+//Es muy importante, para varias cosas, que el preUpdate de la clase hija llame al preUpdate de la clase padre (para que Phaser.GameObjects.Sprite sepa que hay que actualizarse):
+
+class FallingMartian extends Phaser.GameObjects.Sprite {
+  preUpdate (t, dt) {
+    super.preUpdate(t, dt)
+    // la lógica particular de `FallingMartian`, aquí
+    this.y += 2 * dt / 1000; // 2 unidades por segundo
+  }
+}
+
+
+//Añadir sprite:
+class MiEscena extends Phaser.Scene {
+  create() {
+    for (let i = 0; i < 10; i++) {
+      let sprite = new FallingMartian(this, 0, 0);
+      this.add.existing(sprite);
+    }
+  }
+}
+
+
+//rotar cosas:
+this.angle+=this.angularVelocity*dt / 1000;
+
+//escalar '':
+resizeMe () {
+  this.width = 3;
+  this.height = 5;
+};
+
+preUpdate() {
+  this.width--; // se ira disminuyendo hasta tal punto que se de la vuetla. Sera mejor usar .setFlip
+};
+
+
+
+/////////////////////////////////////////////////////Contenedores
+//Ejemplos
+class Earth extends Phaser.GameObjects.Container {
+  constructor(scene, x, y) {
+    let aspecto = scene.add.sprite(0, 0, 'earth');
+    super(scene, x, y, aspecto);
+    scene.add.existing(this);
+  }
+}
+
+class Moon extends Phaser.GameObjects.Sprite {
+  constructor(scene, x, y) {
+    super(scene, x, y, 'moon');
+  }
+}
+
+
+
+
+
+
+
+/////////////////////////////////Animaciones
+
+// En el preload
+this.load.spritesheet('mummy',
+                      'mummy.animated.png',
+                      { frameWidth: 64, frameHeight: 64 });
+
+// En el create
+this.add.sprite(200, 360, 'mummy'); 
+
+
+//////////Ciclos de animacion
+// this es Scene
+this.anims.create({
+  key: 'standing_mummy',
+  frames: this.anims.generateFrameNumbers('mummy', { start: 0, end: 5 }),
+  frameRate: 2, // Velocidad de la animación
+  repeat: -1    // Animación en bucle
+});
+
+
+///////////cargar animacion
+// `this` es un `Sprite` en la misma escena
+// que se ha creado la animación
+this.play('standing_mummy');
+this.stop(); //para parar la animcaion
+
+
+////////Eventos en animacion
+// `this` es un `Sprite`en la misma escena
+// que se ha creado la animación
+this.on('animationrepeat-standing_mummy', () => {
+  // hacer algo
+});
+
+//////////parar repeticiones
+sprite.play('walk', true); // *sí* repite
+sprite.play('walk', false); // no repite
+
+
+
+
+
+
+
+/////////////////////////////////////////////////////////////Entradas
+
+//registrar teclas
+this.w = this.scene.input.keyboard.addKey('W');
+// En el preUpdate...
+if(this.w.isDown) {};
+if(this.w.isUp) {};
+//o hacemos un evento
+this.w.on('down', event => { ... });
+
+//reaccionar solo a un click
+if (Phaser.Input.Keyboard.JustDown(this.w)) {}
+
+
+///////////////Cursores
+this.cursors = this.input.keyboard.createCursorKeys();
+
+
+// En el update de scene
+if (this.cursors.up.isDown && this.body.onFloor()) {
+  this.body.setVelocityY(this.jumpSpeed);
+}
+if (this.cursors.left.isDown) {
+  this.body.setVelocityX(-this.speed);
+}
+else if (this.cursors.right.isDown) {
+  this.body.setVelocityX(this.speed);
+}
+else {
+  this.body.setVelocityX(0);
+}
+if (Phaser.Input.Keyboard.JustDown(this.cursors.space)) {
+  // Shoot once on keydown
+} 
+
+
+//Crear otros cursores opcional
+this.cursorsZXSpectrum = this.scene.input.keyboard.addKeys({
+  up: Phaser.Input.Keyboard.KeyCodes.Q,
+  down: Phaser.Input.Keyboard.KeyCodes.A,
+  left: Phaser.Input.Keyboard.KeyCodes.O,
+  right: Phaser.Input.Keyboard.KeyCodes.P,
+  fire: Phaser.Input.Keyboard.KeyCodes.SPACE,
+});
+
+
+
+/////Raton
+// this es una scene
+let pointer = this.input.activePointer;
+
+console.log("Coordenada X", pointer.worldX);
+console.log("Coordenada Y", pointer.worldY);
+console.log("Está pulsado:", pointer.isDown);
+
+//Para reacciones ante un evento del ratón:
+
+this.input.on('pointerup', pointer => {
+  if (pointer.leftButtonReleased()) {
+    // se ha soltado el botón izquierdo
+  }
+);
+//También hay 'pointerdown', 'wheel', 'gameobjectover'
+
+
+
+////Si a un sprite le pones .setInteractive()
+
+this.sprite.on('pointerdown', pointer => {
+  // hacer algo
+});
+
+
+
+
+
+
+
+///////////////////////////////////////////////////Añadir texto
+// this es una Scene
+let text = this.add.text(this.cameras.main.centerX, this.cameras.main.centerY, '- phaser text stroke -');
+text.setOrigin(0.5,0.5);
+
+// alineación del texto
+text.setAlign('center');
+
+// Font style
+text.setFont('Arial Black');
+text.setFontSize(50);
+
+//Color del reborde de la letra y grosor.
+text.setStroke('#000000', 6)
+text.setFill('#43d637');
+text.setShadow(5, 5, 'rgba(0,0,0,0.5)', 5);
+
+
+
+/////////////////////////////////Crear boton con texto
+et button = this.add.text(...).setInteractive();
+button.on('pointerdown', pointer => {
+    // hacer algo
+});
+
+
+////////////////////Cargar fuentes
+// this es scene
+preload(){
+  this.load.bitmapFont(
+      'bitmapFont', 'assets/fonts/bitmapFonts/bitmapFont.png',
+      'assets/fonts/bitmapFonts/bitmapFont.xml');
+}
+create(){
+  this.greeting = this.add.bitmapText(200, 100, 'bitmapFont','Bitmap Fonts!', 64);
+}
+
+
+
+
+
+/////////////////////////////////////////////FISICAS/////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////FISICAS/////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////FISICAS/////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////FISICAS/////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////FISICAS//////////////////////////////////////////////////////////////////////////////////////////////////////////////////FISICAS/////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////FISICAS/////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////FISICAS/////////////////////////////////////////////////////////////////////
+///////////////Añadir fisicas a un objeto
+this.player = this.add.sprite(100, 200, 'dude');
+this.physics.add.existing(this);
+
+//o 
+
+this.player = this.physics.add.sprite(100, 450, 'dude');
+
+
+///////////Colision con el frame
+// `this` es un `Sprite` con físicas
+this.body.setCollideWorldBounds();
+
+
+
+///////////////usos
+this.body.onFloor() //Saber si colisionamos con el suelo
+this.body.setBounce(1,1);//rebotar al colisionar
+this.body.setImmovable(true);//Colisiones no muevan un objeto
+this.body.setVelocity(1,0);//Objetos se muevan en una direccion determinada
+
+
+
+
+//////////////////////////////GRupos con fisicas
+
+// `this` es una escena
+this.platforms = this.physics.add.group();//son dinámicos
+physics.add.staticGroup(); //son estáticos (entidades que no se mueven, pero que tienen colisión)
+
+//////Ej
+// preload
+this.load.image('platform', 'platform.png');
+// create
+this.platforms = this.physics.add.staticGroup();
+this.platforms.create(500, 150, 'platform');
+this.platforms.create(-200, 300, 'platform');
+this.platforms.create(400, 450, 'platform');
+
+
+
+
+
+
+//////////////////////////////////COLISIONES
+
+
+this.physics.add.collider(player, group);
+
+//con callback
+/ create
+this.physics.add.collider(player, group, onCollision);
+
+// el método recibe dos parámetros, son los objetos que han colisionado
+function onCollision(obj1, obj2) {
+    // hacer algo
+}
+
+
+
+//////////////////////SOLAPAMIENTO
+// en update donde this es una Scene
+if(this.physics.overlap(this.player, this.platform)) {
+  textInfo.text = "Hay solape";
+}
+
+
+////////////////////////////TRIGGER
+
+let trigger = this.add.zone(300, 200, 200, 200);
+// Añade un body
+this.physics.world.enable(trigger);
+trigger.body.setAllowGravity(false);
+trigger.body.setImmovable(false);
+
+
+
+///////////////////////DESTRUIR Y ACTIVAR
+/////ej destruir cuando hay mas de 10 entidades
+function preload ()
+{
+    this.load.setBaseURL('https://labs.phaser.io/assets/');
+    this.load.image('phaser', 'sprites/phaser-dude.png');
+}
+
+update(time, delta) {    
+    let x = Math.random() * 300;
+    let y = Math.random() * 300;
+    this.add.sprite(x, y, 'phaser');
+
+    if (this.children.length > 10) {
+        this.children.getChildren()[0].destroy();
+        console.log('World children count:',
+           this.children.length);
+    }
+}
+
+Para devolver una entidad a la existencia, según Phaser, usamos setActive(true) y setVisible(true)
+
+
+////////////////////////////////////GRUPOS(PARECEN MEJOR QUE LOS CONTENEDORES)
+let martian = new Martian(); // 'Martian' es un 'Sprite'
+let enemies = scene.add.group();
+enemies.add(martian);
+
+//para recorrer
+update() {
+  // Recorremos un grupo 
+  this.enemies.children.iterate(item => {
+    item.x ++;
+  });
+}
+
+/////////////////////
+let e = new Martian("m");
+let enemies = scene.add.group();
+enemies.add(e);
+
+let yesNo = enemies.contains(e); // si el grupo contiene una entidad
+let d = enemies.countActive(false); // el número de "muertos"
+enemies.remove(e); // quitamos un elemento del grupo
+
+
+
+
+/////////////EJEMPLO DE DESTRUIR Y BUSCAR
+create() {
+  this.group = this.add.group();
+}
+update(time, delta) {    
+  let x = Math.random() * 400;
+  let y = Math.random() * 400;
+  this.group.add(this.add.sprite(x, y, 'phaser'));
+  
+  if (this.children.length > 10) {
+      let ch = this.group.getFirstAlive();
+      this.group.killAndHide(ch);
+      // también con: ch.setActive(false); ch.setVisible(false);
+      console.log('World children count:', this.children.length);
+  }
+}
+
+
+
+
+
+
+
+
+
+/////////////////////////////EVENTOS ( se hacen el constructor o en create)
+// cuando se inicia la colisión
+this.matter.world.on('collisionstart', 
+    (evento, cuerpo1, cuerpo2) => {
+    // hacer algo
+});
+
+////////Eventos propios
+// En el create de Scene 
+this.events.on('playerdead', gameOver);
+...
+// En otro punto de nuestro juego (this es la escena)
+this.events.emit('playerdead');
+
+function gameOver() {
+    // Fin de la partida
+    // Se ejecuta cuando el jugador haya muerto
+}
+
+
+
+
+////////////////////////TEMPORIZADORES
+
+///////1 vez
+/// this es Scene
+let timer = this.time.addEvent( {
+  delay: 2000, 
+  callback: onEvent,
+  callbackScope: this 
+});
+
+onEvent() {
+// ejecuta algo dentro de 2000ms (2s)
+}
+
+////////////////en bucle
+// this es Scene
+let timer = this.time.addEvent( {
+  delay: 2000, 
+  callback: onEvent,
+  callbackScope: this,
+  loop: true
+});
+
+onEvent() {
+// ejecuta esto cada 2000ms (2s)
+}
+
+// Para dejar de usarlo
+this.time.removeEvent(timer);
+////
+
+
+
+
+
+////////////////////////
+
+////////////////////////////////
+
+
+
+
+
+
+
+
+
+
+
+
+////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
+
+
+
+
+
+
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////    /                           
+
+
+
+
+
+///////////////////////////////////////
+///////////////////////////////////////
+///////////////////////////////////////
+///////////////////////////////////////
+///////////////////////////////////////
+///////////////////////////////////////
+///////////////////////////////////////
+///////////////////////////////////////
+
+
+///////////////////////////////////////
+
+/////////////////////////////////// 
+///////////////////////////////////////
+
+Pruebas cortas:
+////////////////////////////////////AÑADIR UNA IMAGEN QUE SEA INTERACTIVA
+
+//Pintamos un botón de Empezar en el create
+
+var sprite = this.add.image(this.sys.game.canvas.width/2, this.sys.game.canvas.height/2, 'start')
+sprite.setInteractive(); // Hacemos el sprite interactivo para que lance eventos
+
+// Escuchamos los eventos del ratón cuando interactual con nuestro sprite de "Start"
+  sprite.on('pointerdown', pointer => {
+    // console.log("pulsando");
+  });
+
+  sprite.on('pointerup', pointer => {
+  this.scene.start('maingame'); //Cambiamos a la escena de juego
+
+  });
+
+sprite.on('pointerover', () => {
+  // console.log('puntero dentro')
+  });
+
+  sprite.on('pointerout', () => {
+  // console.log('puntero fuera')
+  });

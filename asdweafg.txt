@@ -1,0 +1,17 @@
+ProyectosPhaser/
+		/CampusVirtual
+			/Caballero--> muy completo
+			/Textox --> Botones con tipo de fuente distinta
+			/Patos --> Rarete
+			/Dialogos --> no creo que entren
+			/Tiles--> ya se hacer
+			/LocalStorage --> Util si te lo piden
+		/Circus--> Sin mas tiene de todo
+		/JetPacc--> atravesar pantalla por un lado, objetivo de puntos, elegir nivel( medio flotar)..
+		/TweenBee --> 1 o 2 jugadores, scroolFactorVertical
+		/PlataformeoOpcional --> Sigue al bicho, spawn de enemigos, dash
+		
+Chung Lee --> Meta, es la polla
+Asteroides--> Rotacion
+EntregaOpcional --> Completo/ seguimiento, scrollfactor, spawn de bichos
+Slime --> ScrollFactor con seguimiento/ colision y rwebote
