@@ -1,0 +1,97 @@
+PLANTILLA DE ANIMACIONES – PHASER 3
+=================================
+
+ESTRUCTURA GENERAL
+------------------
+- preload()  -> cargar spritesheet
+- create()   -> crear animaciones
+- Player     -> reproducir animaciones
+
+
+1) PRELOAD (ESCENA)
+------------------
+this.load.spritesheet('player', 'assets/player.png', {
+    frameWidth: 32,
+    frameHeight: 32
+});
+
+
+2) CREATE (ESCENA)
+-----------------
+
+// Idle
+this.anims.create({
+    key: 'player_idle',
+    frames: this.anims.generateFrameNumbers('player', {
+        start: 0,
+        end: 0
+    }),
+    frameRate: 1,
+    repeat: -1
+});
+
+// Mover arriba
+this.anims.create({
+    key: 'player_up',
+    frames: this.anims.generateFrameNumbers('player', {
+        start: 1,
+        end: 2
+    }),
+    frameRate: 8,
+    repeat: -1
+});
+
+// Mover abajo
+this.anims.create({
+    key: 'player_down',
+    frames: this.anims.generateFrameNumbers('player', {
+        start: 3,
+        end: 4
+    }),
+    frameRate: 8,
+    repeat: -1
+});
+
+
+3) PLAYER (USAR ANIMACIONES)
+---------------------------
+
+setAnim() {
+
+    if (this.moveDir === -1) {
+        this.anims.play('player_up', true);
+    }
+    else if (this.moveDir === 1) {
+        this.anims.play('player_down', true);
+    }
+    else {
+        this.anims.play('player_idle', true);
+    }
+}
+
+
+CHULETA RAPIDA EXAMEN
+--------------------
+this.anims.create({
+    key: 'nombre_anim',
+    frames: this.anims.generateFrameNumbers('spritesheet', {
+        start: X,
+        end: Y
+    }),
+    frameRate: 8,
+    repeat: -1
+});
+
+
+ERRORES TIPICOS
+---------------
+- No crear animaciones en preload
+- No usar this.anims.play()
+- Olvidar repeat: -1
+- Usar animaciones antes de crearlas
+
+
+REGLA DE ORO
+-----------
+Las animaciones se CREAN en la ESCENA
+Las animaciones se USAN en el PLAYER

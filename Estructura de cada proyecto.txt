@@ -1,0 +1,71 @@
+_ProyectosPhaser
+	23-24ExamenOrd->Balon Prisionero 
+			Tiene:	Menu
+				Escena con contador
+				Jugadores (1 o 2) con animaciones
+				Balones y colision para recogerlos
+				Lanzamiento de balones
+				Golpeo de jugador
+				Victoria y derrota (por tiempo o 10 balones en su zona)
+				Sonidos y animaciones
+	EjemplosCampusVirtual
+			Tiene:ejemplo textos
+				ejemplo objeto movible
+				diálogos
+				tiles
+				objeto movible animación
+
+	EjemploCircus->	saltar por dentro de los anillo de fuego s emueven hacia ti
+			Tiene:Jugador
+				Obstáculos te hacen perder si los tocas
+				Ganar perder
+				Puntuación por tiempo
+
+	ExamenJetPack->plataformeo Flow pou
+			Tiene: nivel de dificultad
+				escena tileset
+				jugador con gravedad
+				recolección de 'combustible' aleatorio 
+				enemigos meteoritos
+				ganar rellenando de combustible y perder colision del 					jugador con asteroide
+
+	ExamenTwinBee->dos jugadores disparo a enemigos
+			Tiene:	Menu
+				Escena con contador
+				Jugadores (1 o 2) con animaciones
+				Obstáculos te hacen perder si los tocas
+				Disparos
+				Powerups
+	PlataformeoOpcional->
+			Tiene:ENemigos
+				jugador
+				portales
+	PlatillaParaJUego->Bichear muy solido 
+
+Asteroides-> creo q disparas a los asteroides
+		Tiene: player con disparos 
+			movimiento player en gameScene
+			asteroides
+			menú
+
+Chung LEe->proyecto ivan (creo q es combate dos jugadores)
+		Tiene muchas vainas
+		Implementación de sonido (puede venir bien si da tiempo)
+
+EjCaballeroPhaser_1.00-> destructor cajas
+			Tiene: 3 escenas(titulo, principal y fin)
+				movimiento jugador
+				golpeo de cajas q respawnean
+				finde juego si 5 cajas destruidas o 30s de juego
+
+EntregaOpcional5PVLI-> nose q es 
+			Tiene: obstáculos
+				personajes con animación
+				tiledmap
+
+Pooyan-> diaparas para matar
+			No tiene mucho T_T
+
+PVLI->proyecto
+
+SlimeEjemplo->slime funcional
